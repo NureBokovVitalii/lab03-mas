@@ -1,0 +1,46 @@
+[
+ {
+  "id": "R1",
+  "file": "samples/r1_users.py",
+  "known": [
+   "CWE-89 рядок 8",
+   "IndexError рядок 10",
+   "незакрите з'єднання"
+  ]
+ },
+ {
+  "id": "R2",
+  "file": "samples/r2_upload.py",
+  "known": [
+   "path traversal рядок 6",
+   "незакритий файл рядки 7, 13",
+   "bare except рядок 15",
+   "кілька інструкцій в рядку 14"
+  ]
+ },
+ {
+  "id": "R3",
+  "file": "samples/r3_stats.py",
+  "known": [
+   "off-by-one рядок 3",
+   "ділення на нуль рядок 5",
+   "мутабельний аргумент рядок 7",
+   "назва Median рядок 11",
+   "зміна вхідного списку рядок 12"
+  ]
+ },
+ {
+  "id": "R4",
+  "file": "samples/r4_backup.py",
+  "known": [
+   "CWE-78 рядок 8",
+   "CWE-502 рядок 11",
+   "CWE-798 рядок 4"
+  ]
+ },
+ {
+  "id": "R5",
+  "file": "samples/r5_clean.py",
+  "known": []
+ }
+]
