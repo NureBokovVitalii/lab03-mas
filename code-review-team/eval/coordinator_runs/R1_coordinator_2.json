@@ -1,0 +1,61 @@
+{
+  "state": {},
+  "trace": [
+    {
+      "t": 1.04,
+      "author": "coordinator",
+      "node": "coordinator@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 3.04,
+      "author": "style_expert",
+      "node": "style_expert@1",
+      "route": null,
+      "text": "Ось короткий огляд коду українською мовою:\n\n* **Line 8**: `[B608:sql_injection]` Потенційна вразливість до SQL-ін'єкції через форматування рядка.\n  * *Порада:* Використовуйте параметризовані запити: `cur.execute(\"SELECT ... WHERE name = ?\", (name,))`.\n* **Line 9**: `[E0602]` Змінна `rows` може бути "
+    },
+    {
+      "t": 3.24,
+      "author": "security_expert",
+      "node": "security_expert@1",
+      "route": null,
+      "text": "Ось короткий огляд безпеки надісланого Python-коду:\n\n* Line 8: `CWE-89` - Використання конкатенації рядків для вставки змінної `name` у SQL-запит призводить до вразливості SQL Injection.\n* Line 8: `Suggestion` - Замініть конкатенацію на параметризовані запити: `cur.execute(\"SELECT id, name, email FR"
+    },
+    {
+      "t": 4.06,
+      "author": "bug_expert",
+      "node": "bug_expert@1",
+      "route": null,
+      "text": "Ось результати перевірки коду:\n\n* Line 8: `B608` - Виявлено потенційну вразливість SQL Injection через форматування рядків. Повідомлення: Use of string formatting for SQL queries. Пропозиція: Використовуйте параметризовані запити (`cur.execute(\"SELECT ... WHERE name = ?\", (name,))`).\n* Line 10: `Ind"
+    },
+    {
+      "t": 4.06,
+      "author": "coordinator",
+      "node": "coordinator@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 7.77,
+      "author": "coordinator",
+      "node": "coordinator@1",
+      "route": null,
+      "text": "Ось зведений огляд коду за результатами перевірки експертами:\n\n### Пріоритет 1: Безпека та критичні помилки (Security & Bugs)\n\n* **Line 8**: `CWE-89` / `B608`\n  * **Повідомлення:** Використання конкатенації або форматування рядків для вставки змінної `name` у SQL-запит створює вразливість до SQL Inj"
+    }
+  ],
+  "answer": "Ось зведений огляд коду за результатами перевірки експертами:\n\n### Пріоритет 1: Безпека та критичні помилки (Security & Bugs)\n\n* **Line 8**: `CWE-89` / `B608`\n  * **Повідомлення:** Використання конкатенації або форматування рядків для вставки змінної `name` у SQL-запит створює вразливість до SQL Injection.\n  * **Suggestion:** Замініть форматування рядка на параметризований запит:\n    ```python\n    cur.execute(\"SELECT id, name, email FROM users WHERE name = ?\", (name,))\n    ```\n\n* **Line 10**: `IndexError`\n  * **Повідомлення:** Звернення до `rows[0]` без перевірки наявності результатів призведе до `IndexError`, якщо користувача з таким ім'ям не знайдено.\n  * **Suggestion:** Використовуйте метод `fetchone()` замість `fetchall()`, або перевіряйте результат перед поверненням:\n    ```python\n    row = cur.fetchone()\n    return row if row else None\n    ```\n\n* **Line 4, 12**: `CWE-404` / `ResourceWarning`\n  * **Повідомлення:** З'єднання з базою даних не закривається після використання (`conn.close()`), що призводить до витоку ресурсів.\n  * **Suggestion:** Використовуйте контекстний менеджер `with` для автоматичного закриття з'єднань:\n    ```python\n    with sqlite3.connect(DB_PATH) as conn:\n        ...\n    ```\n\n### Пріоритет 2: Стиль та якість коду (Style & PEP 8)\n\n* **Line 11**: \n  * **Повідомлення:** Функція `count_users` обірвана на середині рядка (синтаксична проблема в описі).\n  * **Suggestion:** Переконайтеся, що функція написана повністю і коректно завершується.\n\n* **Дублювання коду та читабельність**:\n  * **Повідомлення:** Логіка підключення дублюється в обох функціях, відсутні підказки типів (type hints).\n  * **Suggestion:** Додайте підказки типів для кращої читабельності (наприклад, `def find_user(name: str) -> tuple | None:`).\n\n---\n\n### Підсумковий виправлений варіант коду:\n\n```python\nimport sqlite3\nfrom typing import Optional, Tuple\n\nDB_PATH = \"users.db\"\n\ndef find_user(name: str) -> Optional[Tuple[int, str, str]]:\n    with sqlite3.connect(DB_PATH) as conn:\n        cur = conn.cursor()\n        cur.execute(\"SELECT id, name, email FROM users WHERE name = ?\", (name,))\n        return cur.fetchone()\n\ndef count_users() -> int:\n    with sqlite3.connect(DB_PATH) as conn:\n        return conn.execute(\"SELECT COUNT(*) FROM users\").fetchone()[0]\n```",
+  "llm_calls": {
+    "coordinator": 2,
+    "style_expert": 1,
+    "security_expert": 1,
+    "bug_expert": 1
+  },
+  "tokens": {
+    "coordinator": 3481,
+    "style_expert": 606,
+    "security_expert": 625,
+    "bug_expert": 462
+  },
+  "seconds": 7.77
+}

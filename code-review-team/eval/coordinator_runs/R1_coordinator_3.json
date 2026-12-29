@@ -1,0 +1,61 @@
+{
+  "state": {},
+  "trace": [
+    {
+      "t": 1.35,
+      "author": "coordinator",
+      "node": "coordinator@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 3.34,
+      "author": "bug_expert",
+      "node": "bug_expert@1",
+      "route": null,
+      "text": "Ось результати перевірки коду:\n\n* Line 8: **Rule `sql-injection`** — Використання форматування рядків (`%s`) для вставки параметрів у SQL-запит робить код вразливим до SQL-ін'єкцій.\n  * *Повідомлення*: Potential SQL injection vulnerability.\n  * *Пропозиція*: Використовуйте параметризовані запити: `c"
+    },
+    {
+      "t": 3.42,
+      "author": "style_expert",
+      "node": "style_expert@1",
+      "route": null,
+      "text": "Ось короткий огляд та поради щодо покращення вашого Python-коду:\n\n* Line 8: `B608`: Використання форматування рядків для SQL-запитів створює вразливість до SQL-ін'єкцій.\n  * Порада: Використовуйте параметризовані запити.\n  * Код: `cur.execute(\"SELECT id, name, email FROM users WHERE name = ?\", (name"
+    },
+    {
+      "t": 4.21,
+      "author": "security_expert",
+      "node": "security_expert@1",
+      "route": null,
+      "text": "Ось короткий огляд безпеки наданого Python-коду:\n\n* `[Line 8]` `SQL-Injection`: Використання форматування рядків (`%s`) у SQL-запиті дозволяє зловмиснику маніпулювати запитом через вхідні дані `name`.\n  * **Рекомендація:** Використовуйте параметризовані запити: `cur.execute(\"SELECT id, name, email F"
+    },
+    {
+      "t": 4.21,
+      "author": "coordinator",
+      "node": "coordinator@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 7.16,
+      "author": "coordinator",
+      "node": "coordinator@1",
+      "route": null,
+      "text": "Ось зведений звіт за результатами перевірки коду експертами з безпеки, помилок та стилю:\n\n### Пріоритетні зауваження\n\n1. **SQL-ін'єкція (Critical)**\n   * **Повідомлення:** Використання форматування рядків (`%s`) у SQL-запиті дозволяє зловмиснику маніпулювати запитом через вхідні дані `name`.\n   * **"
+    }
+  ],
+  "answer": "Ось зведений звіт за результатами перевірки коду експертами з безпеки, помилок та стилю:\n\n### Пріоритетні зауваження\n\n1. **SQL-ін'єкція (Critical)**\n   * **Повідомлення:** Використання форматування рядків (`%s`) у SQL-запиті дозволяє зловмиснику маніпулювати запитом через вхідні дані `name`.\n   * **Пропозиція:** Використовуйте параметризовані запити замість конкатенації рядків.\n   * **Rule ID:** `python.lang.security.audit.database.sql-injection.sql-injection`\n   * **Код:**\n     ```python\n     cur.execute(\"SELECT id, name, email FROM users WHERE name = ?\", (name,))\n     ```\n\n2. **Помилка індексу / Відсутність результату (High)**\n   * **Повідомлення:** Виклик `rows[0]` у `find_user` викличе `IndexError`, якщо користувача з таким ім'ям не знайдено. Також доцільніше використовувати `fetchone()`.\n   * **Пропозиція:** Перевіряйте наявність результатів або повертайте `None`.\n   * **Rule ID:** `python.lang.security.correctness.index-out-of-bounds`\n   * **Код:**\n     ```python\n     row = cur.fetchone()\n     return row if row else None\n     ```\n\n3. **Витік ресурсів / Незакриті з'єднання БД (Medium)**\n   * **Повідомлення:** З'єднання з базою даних (`conn`) відкриваються у функціях, але ніколи не закриваються явно, що може призвести до витоку ресурсів.\n   * **Пропозиція:** Використовуйте контекстний менеджер `with` для автоматичного закриття з'єднань.\n   * **Rule ID:** `python.lang.security.audit.db-connection-not-closed`\n   * **Код:**\n     ```python\n     with sqlite3.connect(DB_PATH) as conn:\n         # код виконання запиту\n     ```\n\n---\n\n### Виправлений варіант коду\n\n```python\nimport sqlite3\n\nDB_PATH = \"users.db\"\n\ndef find_user(name):\n    with sqlite3.connect(DB_PATH) as conn:\n        cur = conn.cursor()\n        cur.execute(\"SELECT id, name, email FROM users WHERE name = ?\", (name,))\n        row = cur.fetchone()\n        return row if row else None\n\ndef count_users():\n    with sqlite3.connect(DB_PATH) as conn:\n        return conn.execute(\"SELECT COUNT(*) FROM users\").fetchone()[0]\n```",
+  "llm_calls": {
+    "coordinator": 2,
+    "bug_expert": 1,
+    "style_expert": 1,
+    "security_expert": 1
+  },
+  "tokens": {
+    "coordinator": 3568,
+    "bug_expert": 628,
+    "style_expert": 651,
+    "security_expert": 591
+  },
+  "seconds": 7.16
+}

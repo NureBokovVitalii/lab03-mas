@@ -13,6 +13,9 @@ def build_coordinator(model: BaseLlm | str) -> Agent:
             model=model,
             description=description,
             mode="single_turn",
+            # без цього експерт може викликати transfer_to_agent і запустити координатора по колу
+            disallow_transfer_to_parent=True,
+            disallow_transfer_to_peers=True,
             instruction=f"You are a {focus}. Review the delegated Python code briefly and concretely, "
             f"max 8 bullet points, each with a line number. {LANGUAGE}",
         )

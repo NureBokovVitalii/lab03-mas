@@ -1,0 +1,52 @@
+{
+  "state": {},
+  "trace": [
+    {
+      "t": 7.91,
+      "author": "coordinator",
+      "node": "coordinator@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 10.57,
+      "author": "style_expert",
+      "node": "style_expert@1",
+      "route": null,
+      "text": "Ось короткий огляд та рецензія на наданий Python-код українською мовою:\n\n* Line 2: `import subprocess` — Використання `subprocess` із `shell=True` є потенційно небезпечним через ризик ін'єкцій команд (Command Injection).\n  * `suggestion`: Замініть `shell=True` на передачу аргументів у вигляді списку"
+    },
+    {
+      "t": 13.18,
+      "author": "security_expert",
+      "node": "security_expert@1",
+      "route": null,
+      "text": "Ось короткий огляд безпеки наданого Python-коду:\n\n* Line 1: `import pickle` - використання модуля `pickle` для десеріалізації є небезпечним, якщо дані надходять з ненадійних джерел (`CWE-502`).\n* Line 2: `import subprocess` - сам по собі безпечний, але використовується разом із небезпечним виконання"
+    },
+    {
+      "t": 13.18,
+      "author": "coordinator",
+      "node": "coordinator@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 25.09,
+      "author": "coordinator",
+      "node": "coordinator@1",
+      "route": null,
+      "text": "Ось зведений огляд коду за результатами перевірки експертами з безпеки та стилю, впорядкований за пріоритетом (від найкритичніших проблем безпеки до стилістичних зауважень):\n\n### 1. Критичні вразливості безпеки (Security & Critical Bugs)\n\n* **Line 1, 10: Використання небезпечної десеріалізації (`pic"
+    }
+  ],
+  "answer": "Ось зведений огляд коду за результатами перевірки експертами з безпеки та стилю, впорядкований за пріоритетом (від найкритичніших проблем безпеки до стилістичних зауважень):\n\n### 1. Критичні вразливості безпеки (Security & Critical Bugs)\n\n* **Line 1, 10: Використання небезпечної десеріалізації (`pickle`)**\n  * **Message:** Використання модуля `pickle` для десеріалізації неперевірених даних (`blob`) може призвести до віддаленого виконання довільного коду (Remote Code Execution, RCE).\n  * **Rule id:** `CWE-502` / `S301`\n  * **Suggestion:** Замініть `pickle` на безпечніші формати серіалізації, наприклад, `json`.\n\n* **Line 6, 7: Ін'єкція команд ОС (`Command Injection`)**\n  * **Message:** Конкатенація аргументу `directory` у командний рядок разом із використанням `shell=True` дозволяє зловмиснику виконати довільні команди ОС.\n  * **Rule id:** `CWE-78` / `B602`\n  * **Suggestion:** Уникайте використання `shell=True`. Передавайте аргументи дочірньому процесу у вигляді списку (див. приклад нижче) або санітизуйте вхідні дані за допомогою `shlex.quote()`.\n\n* **Line 4: Зберігання секретів у відкритому вигляді (`Hardcoded Credentials`)**\n  * **Message:** Зберігання пароля (`ADMIN_PASSWORD = \"admin123\"`) безпосередньо в коді є критичною вразливістю.\n  * **Rule id:** `CWE-798` / `S105`\n  * **Suggestion:** Виносьте чутливі дані у змінні середовища (наприклад, через `os.environ`) або використовуйте спеціалізовані сховища секретів.\n\n---\n\n### 2. Загальні рекомендації щодо покращення коду та стилю\n\n* **Line 8: Застарілий метод виклику процесів**\n  * **Message:** Виклик `subprocess.call` вважається застарілим у сучасному Python.\n  * **Rule id:** `UP032`\n  * **Suggestion:** Використовуйте сучасніший метод `subprocess.run(..., check=True)`.\n\n* **Line 13: Вразливість до атак за часом (Timing Attacks)**\n  * **Message:** Пряме порівняння рядків (`password == ADMIN_PASSWORD`) розкриває інформацію про те, скільки символів збіглося, через різницю в часі виконання.\n  * **Rule id:** `CWE-208` / `S106`\n  * **Suggestion:** Використовуйте безпечне порівняння через `hmac.compare_digest()`.\n\n---\n\n### Приклад виправленого коду:\n\n```python\nimport hmac\nimport os\nimport subprocess\n\nADMIN_PASSWORD = os.getenv(\"ADMIN_PASSWORD\", \"default_fallback_if_needed\")\n\ndef backup(directory):\n    # Безпечний виклик без shell=True та через список аргументів\n    subprocess.run([\"tar\", \"czf\", \"backup.tgz\", directory], check=True)\n\ndef load_settings(data):\n    # Безпечніша десеріалізація через json замість pickle\n    import json\n    return json.loads(data)\n\ndef check_admin(password):\n    # Захист від атак за часом (Timing attacks)\n    return hmac.compare_digest(password.encode(), ADMIN_PASSWORD.encode())\n```",
+  "llm_calls": {
+    "coordinator": 2,
+    "style_expert": 1,
+    "security_expert": 1
+  },
+  "tokens": {
+    "coordinator": 3191,
+    "style_expert": 790,
+    "security_expert": 711
+  },
+  "seconds": 25.09
+}

@@ -1,0 +1,52 @@
+{
+  "state": {},
+  "trace": [
+    {
+      "t": 10.58,
+      "author": "coordinator",
+      "node": "coordinator@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 13.83,
+      "author": "style_expert",
+      "node": "style_expert@1",
+      "route": null,
+      "text": "Ось короткий огляд та рецензія вашого Python-коду:\n\n* Line 2: `total = 0` — (rule: `use-built-in`) Краще назвати змінну `s` або використати вбудовану функцію `sum()`.\n* Line 3: `for i in range(1, len(values)):` — (rule: `off-by-one-error`) Початок з `1` пропускає перший елемент (`values[0]`), що псу"
+    },
+    {
+      "t": 21.99,
+      "author": "bug_expert",
+      "node": "bug_expert@1",
+      "route": null,
+      "text": "Ось короткий огляд помилок у наданому коді:\n\n*   **Line 3**: `ZeroDivisionError` / логічна помилка: цикл починається з індексу `1`, пропускаючи перший елемент `values[0]`.\n*   **Line 5**: Логічна помилка у `average`: ділення відбувається на загальну довжину `len(values)`, хоча сумується на один елем"
+    },
+    {
+      "t": 21.99,
+      "author": "coordinator",
+      "node": "coordinator@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 24.89,
+      "author": "coordinator",
+      "node": "coordinator@1",
+      "route": null,
+      "text": "Ось зведений огляд результатів перевірки вашого коду експертами (відсортовано за пріоритетом від критичних помилок до стилістичних зауважень):\n\n### 1. Помилки та критичні зауваження (Bug Expert)\n\n*   **Line 3 (`average`):** Пропуск першого елемента та логічна помилка.\n    *   *Message:* Цикл `range("
+    }
+  ],
+  "answer": "Ось зведений огляд результатів перевірки вашого коду експертами (відсортовано за пріоритетом від критичних помилок до стилістичних зауважень):\n\n### 1. Помилки та критичні зауваження (Bug Expert)\n\n*   **Line 3 (`average`):** Пропуск першого елемента та логічна помилка.\n    *   *Message:* Цикл `range(1, len(values))` пропускає `values[0]`, через що сумується не весь список, а ділення відбувається на повну довжину `len(values)`.\n    *   *Rule:* `off-by-one-error`\n    *   *Suggestion:* Замініть логіку функції на вбудовану функцію Python: `return sum(values) / len(values)`.\n*   **Line 5 (`average`):** Потенційне ділення на нуль.\n    *   *Message:* Якщо передати порожній список, виникне аварійне завершення програми.\n    *   *Rule:* `zero-division-error`\n    *   *Suggestion:* Додайте перевірку: `if not values: raise ValueError(\"List cannot be empty\")`.\n*   **Line 7 (`add_score`):** Мутабельний аргумент за замовчуванням.\n    *   *Message:* Використання пустого списку `scores=[]` створюється лише один раз під час визначення функції, через що старі дані накопичуються при кожному наступному виклику без передачі аргументу.\n    *   *Rule:* `mutable-default-argument`\n    *   *Suggestion:* Використовуйте `None` як значення за замовчуванням:\n        ```python\n        def add_score(score, scores=None):\n            if scores is None:\n                scores = []\n            scores.append(score)\n            return scores\n        ```\n*   **Line 11 (`Median`):** Побічний ефект (Side Effect) та неповна логіка.\n    *   *Message:* Метод `.sort()` змінює вхідний список `xs` прямо «на місці», що псує дані у викликаючому коді. Крім того, логіка не враховує парну довжину списку (де медіана — це середнє арифметичне двох центральних елементів).\n    *   *Rule:* `side-effect`\n    *   *Suggestion:* Створюйте копію списку за допомогою `sorted()` та реалізуйте правильний розрахунок для парної кількості елементів.\n\n---\n\n### 2. Стиль та відповідність PEP 8 (Style Expert)\n\n*   **Lines 7, 11 (`add_score`, `Median`):** Некоректні назви функцій.\n    *   *Message:* Згідно з PEP 8, усі назви функцій мають бути написані у стилі `snake_case` (маленькими літерами з підкресленнями). Назви `add_score` частково правильна, але `Median` з великої літери та camelCase порушують стиль.\n    *   *Rule:* `pep8-function-name`\n    *   *Suggestion:* Перейменуйте функцію `Median` на `median`.\n*   **Line 2 (`average`):** Використання зарезервованих назв / покращення читабельності.\n    *   *Message:* Змінна `total` є прийнятною, але краще використовувати вбудовані можливості мови (`sum()`).\n    *   *Rule:* `use-built-in`",
+  "llm_calls": {
+    "coordinator": 2,
+    "style_expert": 1,
+    "bug_expert": 1
+  },
+  "tokens": {
+    "coordinator": 2837,
+    "style_expert": 580,
+    "bug_expert": 589
+  },
+  "seconds": 24.89
+}

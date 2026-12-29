@@ -11,10 +11,12 @@ from collections import defaultdict
 from pathlib import Path
 
 from google.adk import Workflow
+from google.adk.agents.run_config import RunConfig
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 
 APP_NAME = "code_review_team"
+MAX_LLM_CALLS = 20  # запобіжник: граф потребує не більше 12 викликів
 
 
 async def run_once(agent, request: str, initial_state: dict | None = None) -> dict:
@@ -24,14 +26,19 @@ async def run_once(agent, request: str, initial_state: dict | None = None) -> di
         app_name=APP_NAME, user_id="student", state=initial_state or {}
     )
     trace, calls, tokens = [], defaultdict(int), defaultdict(int)
+    answer = ""
     started = time.perf_counter()
     message = types.Content(role="user", parts=[types.Part(text=request)])
     async for event in runner.run_async(
-        user_id="student", session_id=session.id, new_message=message
+        user_id="student",
+        session_id=session.id,
+        new_message=message,
+        run_config=RunConfig(max_llm_calls=MAX_LLM_CALLS),
     ):
         text = ""
         if event.content and event.content.parts:
             text = "".join(p.text or "" for p in event.content.parts)
+        answer = text or answer
         route = event.actions.route if event.actions else None
         # Події вузлів-функцій мають автором сам граф; їх не рахуємо як виклики LLM
         from_model = (
@@ -60,6 +67,7 @@ async def run_once(agent, request: str, initial_state: dict | None = None) -> di
     return {
         "state": dict(session.state),
         "trace": trace,
+        "answer": answer,
         "llm_calls": dict(calls),
         "tokens": dict(tokens),
         "seconds": round(time.perf_counter() - started, 2),

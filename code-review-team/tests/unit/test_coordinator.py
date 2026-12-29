@@ -43,3 +43,11 @@ def test_coordinator_delegates_to_one_expert():
     assert "security_expert" in authors
     assert "style_expert" not in authors and "bug_expert" not in authors
     assert result["trace"][-1]["text"].startswith("Підсумок")
+
+
+def test_experts_cannot_transfer_control():
+    """Регресія: на справжній моделі експерт повертав керування і запускав координатора по колу."""
+    coordinator = build_coordinator(CallingLlm(model="scripted"))
+    for expert in coordinator.sub_agents:
+        assert expert.disallow_transfer_to_parent
+        assert expert.disallow_transfer_to_peers

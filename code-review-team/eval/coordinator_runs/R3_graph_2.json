@@ -1,0 +1,218 @@
+{
+  "state": {
+    "rounds": 1,
+    "feedback": "",
+    "dropped": [],
+    "code": "def average(values):\n    total = 0\n    for i in range(1, len(values)):\n        total += values[i]\n    return total / len(values)\n\ndef add_score(score, scores=[]):\n    scores.append(score)\n    return scores\n\ndef Median(xs):\n    xs.sort()\n    return xs[len(xs)//2]",
+    "line_count": 13,
+    "code_numbered": "1: def average(values):\n2:     total = 0\n3:     for i in range(1, len(values)):\n4:         total += values[i]\n5:     return total / len(values)\n6: \n7: def add_score(score, scores=[]):\n8:     scores.append(score)\n9:     return scores\n10: \n11: def Median(xs):\n12:     xs.sort()\n13:     return xs[len(xs)//2]",
+    "sec_review": {
+      "findings": [
+        {
+          "line": 3,
+          "severity": "major",
+          "rule": "BUG-OFF-BY-ONE",
+          "message": "Цикл починається з індексу 1, пропускаючи нульовий елемент масиву.",
+          "suggestion": "Змініть діапазон на range(len(values)) або range(0, len(values))."
+        },
+        {
+          "line": 7,
+          "severity": "major",
+          "rule": "CWE-20",
+          "message": "Використання змінногоmutable об'єкта як значення за замовчуванням може призвести до непередбачуваної поведінки.",
+          "suggestion": "Використовуйте None як значення за замовчуванням і створюйте новий список всередині функції."
+        }
+      ]
+    },
+    "style_review": {
+      "findings": [
+        {
+          "line": 7,
+          "severity": "minor",
+          "rule": "PEP8-E302",
+          "message": "Expected 2 blank lines before function definition, found 1.",
+          "suggestion": "Add an extra blank line before def add_score(score, scores=[]):"
+        },
+        {
+          "line": 7,
+          "severity": "minor",
+          "rule": "PEP8-B006",
+          "message": "Do not use mutable default values for function arguments.",
+          "suggestion": "Use None as the default value and initialize the list inside the function."
+        },
+        {
+          "line": 11,
+          "severity": "minor",
+          "rule": "PEP8-N802",
+          "message": "Function name should be lowercase.",
+          "suggestion": "Rename the function to median(xs)."
+        }
+      ]
+    },
+    "bug_review": {
+      "findings": [
+        {
+          "line": 3,
+          "severity": "major",
+          "rule": "BUG-OFF-BY-ONE",
+          "message": "Цикл починається з індексу 1 замість 0, через що пропускається перший елемент списку.",
+          "suggestion": "Змініть діапазон на range(0, len(values)) або просто range(len(values))."
+        },
+        {
+          "line": 7,
+          "severity": "major",
+          "rule": "BUG-MUTABLE-DEFAULT",
+          "message": "Використання мутабельного об'єкта як значення за замовчуванням може призвести до небажаного накопичення даних між викликами.",
+          "suggestion": "Використовуйте None як значення за замовчуванням і створюйте новий список всередині функції."
+        },
+        {
+          "line": 12,
+          "severity": "major",
+          "rule": "BUG-SIDE-EFFECT",
+          "message": "Метод sort() сортує вхідний список на місці, змінюючи початковий список, який передав користувач.",
+          "suggestion": "Використовуйте sorted(xs) замість xs.sort(), щоб не змінювати оригінальний аргумент."
+        }
+      ]
+    },
+    "lead_review": {
+      "decision": "APPROVE",
+      "summary": "Код містить кілька важливих помилок, таких як пропуск першого елемента в циклі обчислення середнього, мутабельний аргумент за замовчуванням та побічний ефект від сортування вхідного списку на місці. Також є зауваження щодо дотримання стандартів оформлення коду PEP8. Необхідно виправити ці недоліки перед злиттям.",
+      "findings": [
+        {
+          "line": 3,
+          "severity": "major",
+          "rule": "BUG-OFF-BY-ONE",
+          "message": "Цикл починається з індексу 1 замість 0, через що пропускається перший елемент списку.",
+          "suggestion": "Змініть діапазон на range(0, len(values)) або просто range(len(values)).",
+          "source": "bug",
+          "priority": 1
+        },
+        {
+          "line": 7,
+          "severity": "major",
+          "rule": "BUG-MUTABLE-DEFAULT",
+          "message": "Використання мутабельного об'єкта як значення за замовчуванням може призвести до небажаного накопичення даних між викликами.",
+          "suggestion": "Використовуйте None як значення за замовчуванням і створюйте новий список всередині функції.",
+          "source": "bug",
+          "priority": 1
+        },
+        {
+          "line": 12,
+          "severity": "major",
+          "rule": "BUG-SIDE-EFFECT",
+          "message": "Метод sort() сортує вхідний список на місці, змінюючи початковий список, який передав користувач.",
+          "suggestion": "Використовуйте sorted(xs) замість xs.sort(), щоб не змінювати оригінальний аргумент.",
+          "source": "bug",
+          "priority": 1
+        },
+        {
+          "line": 7,
+          "severity": "minor",
+          "rule": "PEP8-E302",
+          "message": "Expected 2 blank lines before function definition, found 1.",
+          "suggestion": "Add an extra blank line before def add_score(score, scores=[]):",
+          "source": "style",
+          "priority": 3
+        },
+        {
+          "line": 11,
+          "severity": "minor",
+          "rule": "PEP8-N802",
+          "message": "Function name should be lowercase.",
+          "suggestion": "Rename the function to median(xs).",
+          "source": "style",
+          "priority": 3
+        }
+      ],
+      "comments": []
+    },
+    "stop_reason": "approved",
+    "report": "# Звіт рев'ю коду Python\n\nРядків коду: 13; зауважень: 5 (critical 0, major 3, minor 2).\n\n## Підсумок\nКод містить кілька важливих помилок, таких як пропуск першого елемента в циклі обчислення середнього, мутабельний аргумент за замовчуванням та побічний ефект від сортування вхідного списку на місці. Також є зауваження щодо дотримання стандартів оформлення коду PEP8. Необхідно виправити ці недоліки перед злиттям.\n\n## Зауваження за пріоритетом\n\n| Пріоритет | Рядок | Серйозність | Джерело | Правило | Опис | Виправлення |\n|---|---|---|---|---|---|---|\n| 1 | 3 | major | bug | BUG-OFF-BY-ONE | Цикл починається з індексу 1 замість 0, через що пропускається перший елемент списку. | Змініть діапазон на range(0, len(values)) або просто range(len(values)). |\n| 1 | 7 | major | bug | BUG-MUTABLE-DEFAULT | Використання мутабельного об'єкта як значення за замовчуванням може призвести до небажаного накопичення даних між викликами. | Використовуйте None як значення за замовчуванням і створюйте новий список всередині функції. |\n| 1 | 12 | major | bug | BUG-SIDE-EFFECT | Метод sort() сортує вхідний список на місці, змінюючи початковий список, який передав користувач. | Використовуйте sorted(xs) замість xs.sort(), щоб не змінювати оригінальний аргумент. |\n| 3 | 7 | minor | style | PEP8-E302 | Expected 2 blank lines before function definition, found 1. | Add an extra blank line before def add_score(score, scores=[]): |\n| 3 | 11 | minor | style | PEP8-N802 | Function name should be lowercase. | Rename the function to median(xs). |\n\n## Рішення\nAPPROVE після 1 раундів рецензування (причина зупинки: approved)."
+  },
+  "trace": [
+    {
+      "t": 0.0,
+      "author": "code_review_team",
+      "node": "intake@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 0.0,
+      "author": "code_review_team",
+      "node": "dispatch@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 2.58,
+      "author": "security_reviewer",
+      "node": "security_reviewer@1",
+      "route": null,
+      "text": "{\"findings\": [{\"line\": 3, \"severity\": \"major\", \"rule\": \"BUG-OFF-BY-ONE\", \"message\": \"Цикл починається з індексу 1, пропускаючи нульовий елемент масиву.\", \"suggestion\": \"Змініть діапазон на range(len(values)) або range(0, len(values)).\"}, {\"line\": 7, \"severity\": \"major\", \"rule\": \"CWE-20\", \"message\": "
+    },
+    {
+      "t": 7.16,
+      "author": "style_reviewer",
+      "node": "style_reviewer@1",
+      "route": null,
+      "text": "{\n  \"findings\": [\n    {\n      \"line\": 7,\n      \"severity\": \"minor\",\n      \"rule\": \"PEP8-E302\",\n      \"message\": \"Expected 2 blank lines before function definition, found 1.\",\n      \"suggestion\": \"Add an extra blank line before def add_score(score, scores=[]):\"\n    },\n    {\n      \"line\": 7,\n      \"se"
+    },
+    {
+      "t": 9.87,
+      "author": "bug_hunter",
+      "node": "bug_hunter@1",
+      "route": null,
+      "text": "{\n  \"findings\": [\n    {\n      \"line\": 3,\n      \"severity\": \"major\",\n      \"rule\": \"BUG-OFF-BY-ONE\",\n      \"message\": \"Цикл починається з індексу 1 замість 0, через що пропускається перший елемент списку.\",\n      \"suggestion\": \"Змініть діапазон на range(0, len(values)) або просто range(len(values)).\""
+    },
+    {
+      "t": 9.87,
+      "author": "code_review_team",
+      "node": "reviews@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 9.87,
+      "author": "code_review_team",
+      "node": "line_check@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 13.0,
+      "author": "lead_reviewer",
+      "node": "lead_reviewer@1",
+      "route": null,
+      "text": "{\n  \"decision\": \"APPROVE\",\n  \"summary\": \"Код містить кілька важливих помилок, таких як пропуск першого елемента в циклі обчислення середнього, мутабельний аргумент за замовчуванням та побічний ефект від сортування вхідного списку на місці. Також є зауваження щодо дотримання стандартів оформлення код"
+    },
+    {
+      "t": 13.01,
+      "author": "code_review_team",
+      "node": "gate@1",
+      "route": "publish",
+      "text": ""
+    },
+    {
+      "t": 13.01,
+      "author": "code_review_team",
+      "node": "publish@1",
+      "route": null,
+      "text": "# Звіт рев'ю коду Python\n\nРядків коду: 13; зауважень: 5 (critical 0, major 3, minor 2).\n\n## Підсумок\nКод містить кілька важливих помилок, таких як пропуск першого елемента в циклі обчислення середнього, мутабельний аргумент за замовчуванням та побічний ефект від сортування вхідного списку на місці. "
+    }
+  ],
+  "answer": "# Звіт рев'ю коду Python\n\nРядків коду: 13; зауважень: 5 (critical 0, major 3, minor 2).\n\n## Підсумок\nКод містить кілька важливих помилок, таких як пропуск першого елемента в циклі обчислення середнього, мутабельний аргумент за замовчуванням та побічний ефект від сортування вхідного списку на місці. Також є зауваження щодо дотримання стандартів оформлення коду PEP8. Необхідно виправити ці недоліки перед злиттям.\n\n## Зауваження за пріоритетом\n\n| Пріоритет | Рядок | Серйозність | Джерело | Правило | Опис | Виправлення |\n|---|---|---|---|---|---|---|\n| 1 | 3 | major | bug | BUG-OFF-BY-ONE | Цикл починається з індексу 1 замість 0, через що пропускається перший елемент списку. | Змініть діапазон на range(0, len(values)) або просто range(len(values)). |\n| 1 | 7 | major | bug | BUG-MUTABLE-DEFAULT | Використання мутабельного об'єкта як значення за замовчуванням може призвести до небажаного накопичення даних між викликами. | Використовуйте None як значення за замовчуванням і створюйте новий список всередині функції. |\n| 1 | 12 | major | bug | BUG-SIDE-EFFECT | Метод sort() сортує вхідний список на місці, змінюючи початковий список, який передав користувач. | Використовуйте sorted(xs) замість xs.sort(), щоб не змінювати оригінальний аргумент. |\n| 3 | 7 | minor | style | PEP8-E302 | Expected 2 blank lines before function definition, found 1. | Add an extra blank line before def add_score(score, scores=[]): |\n| 3 | 11 | minor | style | PEP8-N802 | Function name should be lowercase. | Rename the function to median(xs). |\n\n## Рішення\nAPPROVE після 1 раундів рецензування (причина зупинки: approved).",
+  "llm_calls": {
+    "security_reviewer": 1,
+    "style_reviewer": 1,
+    "bug_hunter": 1,
+    "lead_reviewer": 1
+  },
+  "tokens": {
+    "security_reviewer": 554,
+    "style_reviewer": 600,
+    "bug_hunter": 686,
+    "lead_reviewer": 2129
+  },
+  "seconds": 13.01
+}
