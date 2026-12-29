@@ -1,0 +1,112 @@
+{
+  "state": {
+    "rounds": 1,
+    "feedback": "",
+    "dropped": [],
+    "code": "\"\"\"Невеликий модуль без навмисних дефектів (перевірка хибних спрацювань).\"\"\"\n\nfrom collections.abc import Iterable\n\n\ndef mean(values: Iterable[float]) -> float:\n    \"\"\"Повертає середнє арифметичне; для порожньої послідовності – ValueError.\"\"\"\n    items = list(values)\n    if not items:\n        raise ValueError(\"mean() of empty sequence\")\n    return sum(items) / len(items)",
+    "line_count": 11,
+    "code_numbered": "1: \"\"\"Невеликий модуль без навмисних дефектів (перевірка хибних спрацювань).\"\"\"\n2: \n3: from collections.abc import Iterable\n4: \n5: \n6: def mean(values: Iterable[float]) -> float:\n7:     \"\"\"Повертає середнє арифметичне; для порожньої послідовності – ValueError.\"\"\"\n8:     items = list(values)\n9:     if not items:\n10:         raise ValueError(\"mean() of empty sequence\")\n11:     return sum(items) / len(items)",
+    "style_review": {
+      "findings": []
+    },
+    "bug_review": {
+      "findings": []
+    },
+    "sec_review": {
+      "findings": []
+    },
+    "lead_review": {
+      "decision": "APPROVE",
+      "summary": "Код написаний якісно, відповідає стандартам та не містить виявлених дефектів. Усі огляди не знайшли жодних проблем ні у стилі, ні у логіці, ні в безпеці. Модуль готовий до злиття.",
+      "findings": [],
+      "comments": []
+    },
+    "stop_reason": "approved",
+    "report": "# Звіт рев'ю коду Python\n\nРядків коду: 11; зауважень: 0 (critical 0, major 0, minor 0).\n\n## Підсумок\nКод написаний якісно, відповідає стандартам та не містить виявлених дефектів. Усі огляди не знайшли жодних проблем ні у стилі, ні у логіці, ні в безпеці. Модуль готовий до злиття.\n\n## Зауваження за пріоритетом\n\n| Пріоритет | Рядок | Серйозність | Джерело | Правило | Опис | Виправлення |\n|---|---|---|---|---|---|---|\n\n## Рішення\nAPPROVE після 1 раундів рецензування (причина зупинки: approved)."
+  },
+  "trace": [
+    {
+      "t": 0.0,
+      "author": "code_review_team",
+      "node": "intake@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 0.0,
+      "author": "code_review_team",
+      "node": "dispatch@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 0.49,
+      "author": "style_reviewer",
+      "node": "style_reviewer@1",
+      "route": null,
+      "text": "{\"findings\": []}"
+    },
+    {
+      "t": 0.82,
+      "author": "bug_hunter",
+      "node": "bug_hunter@1",
+      "route": null,
+      "text": "{\n  \"findings\": []\n}"
+    },
+    {
+      "t": 2.54,
+      "author": "security_reviewer",
+      "node": "security_reviewer@1",
+      "route": null,
+      "text": "{\n  \"findings\": []\n}"
+    },
+    {
+      "t": 2.55,
+      "author": "code_review_team",
+      "node": "reviews@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 2.55,
+      "author": "code_review_team",
+      "node": "line_check@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 3.47,
+      "author": "lead_reviewer",
+      "node": "lead_reviewer@1",
+      "route": null,
+      "text": "{\n  \"decision\": \"APPROVE\",\n  \"summary\": \"Код написаний якісно, відповідає стандартам та не містить виявлених дефектів. Усі огляди не знайшли жодних проблем ні у стилі, ні у логіці, ні в безпеці. Модуль готовий до злиття.\",\n  \"findings\": [],\n  \"comments\": []\n}"
+    },
+    {
+      "t": 3.48,
+      "author": "code_review_team",
+      "node": "gate@1",
+      "route": "publish",
+      "text": ""
+    },
+    {
+      "t": 3.48,
+      "author": "code_review_team",
+      "node": "publish@1",
+      "route": null,
+      "text": "# Звіт рев'ю коду Python\n\nРядків коду: 11; зауважень: 0 (critical 0, major 0, minor 0).\n\n## Підсумок\nКод написаний якісно, відповідає стандартам та не містить виявлених дефектів. Усі огляди не знайшли жодних проблем ні у стилі, ні у логіці, ні в безпеці. Модуль готовий до злиття.\n\n## Зауваження за п"
+    }
+  ],
+  "llm_calls": {
+    "style_reviewer": 1,
+    "bug_hunter": 1,
+    "security_reviewer": 1,
+    "lead_reviewer": 1
+  },
+  "tokens": {
+    "style_reviewer": 408,
+    "bug_hunter": 409,
+    "security_reviewer": 424,
+    "lead_reviewer": 428
+  },
+  "seconds": 3.48
+}

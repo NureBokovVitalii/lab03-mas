@@ -1,0 +1,211 @@
+{
+  "state": {
+    "rounds": 1,
+    "feedback": "",
+    "dropped": [],
+    "code": "def average(values):\n    total = 0\n    for i in range(1, len(values)):\n        total += values[i]\n    return total / len(values)\n\ndef add_score(score, scores=[]):\n    scores.append(score)\n    return scores\n\ndef Median(xs):\n    xs.sort()\n    return xs[len(xs)//2]",
+    "line_count": 13,
+    "code_numbered": "1: def average(values):\n2:     total = 0\n3:     for i in range(1, len(values)):\n4:         total += values[i]\n5:     return total / len(values)\n6: \n7: def add_score(score, scores=[]):\n8:     scores.append(score)\n9:     return scores\n10: \n11: def Median(xs):\n12:     xs.sort()\n13:     return xs[len(xs)//2]",
+    "sec_review": {
+      "findings": []
+    },
+    "style_review": {
+      "findings": [
+        {
+          "line": 7,
+          "severity": "minor",
+          "rule": "PEP8-E302",
+          "message": "Використання витхливого значення за замовчуванням у вигляді змінного списку є поганою практикою.",
+          "suggestion": "Використовуйте None як значення за замовчуванням для аргументу scores."
+        },
+        {
+          "line": 11,
+          "severity": "minor",
+          "rule": "PEP8-N802",
+          "message": "Назва функції має відповідати стилю snake_case, а не PascalCase.",
+          "suggestion": "Перейменуйте функцію Median на median."
+        },
+        {
+          "line": 13,
+          "severity": "minor",
+          "rule": "PEP8-E226",
+          "message": "Б бракує пробілів навколо оператора цілочисельного ділення.",
+          "suggestion": "Додайте пробіли навколо '//', наприклад: len(xs) // 2."
+        }
+      ]
+    },
+    "bug_review": {
+      "findings": [
+        {
+          "line": 3,
+          "severity": "major",
+          "rule": "BUG-OFF-BY-ONE",
+          "message": "Цикл пропускає перший елемент масиву через початок з індексу 1 замість 0.",
+          "suggestion": "Змініть діапазон на range(len(values))."
+        },
+        {
+          "line": 7,
+          "severity": "major",
+          "rule": "BUG-MUTABLE-DEFAULT",
+          "message": "Використання мутабельного об'єкта як значення за замовчуванням призводить до накопичення старих даних між викликами.",
+          "suggestion": "Використовуйте None як значення за замовчуванням і створюйте новий список всередині функції."
+        },
+        {
+          "line": 12,
+          "severity": "major",
+          "rule": "BUG-SIDE-EFFECT",
+          "message": "Метод sort змінює вхідний список xs на місці, що може бути неочікуваним для користувача.",
+          "suggestion": "Використовуйте sorted(xs) замість xs.sort()."
+        }
+      ]
+    },
+    "lead_review": {
+      "decision": "APPROVE",
+      "summary": "Код містить кілька логічних помилок та порушень стилю написання, зокрема проблеми з індексацією в циклі, мутабельні значення за замовчуванням та невідповідність назв функцій стандартам PEP8. Рекомендується виправити всі зауваження перед злиттям коду для забезпечення коректної та стабільної роботи.",
+      "findings": [
+        {
+          "line": 3,
+          "severity": "major",
+          "rule": "BUG-OFF-BY-ONE",
+          "message": "Цикл пропускає перший елемент масиву через початок з індексу 1 замість 0.",
+          "suggestion": "Змініть діапазон на range(len(values)).",
+          "source": "bug",
+          "priority": 2
+        },
+        {
+          "line": 7,
+          "severity": "major",
+          "rule": "BUG-MUTABLE-DEFAULT",
+          "message": "Використання мутабельного об'єкта як значення за замовчуванням призводить до накопичення старих даних між викликами.",
+          "suggestion": "Використовуйте None як значення за замовчуванням і створюйте новий список всередині функції.",
+          "source": "bug",
+          "priority": 2
+        },
+        {
+          "line": 7,
+          "severity": "minor",
+          "rule": "PEP8-E302",
+          "message": "Використання витхливого значення за замовчуванням у вигляді змінного списку є поганою практикою.",
+          "suggestion": "Використовуйте None як значення за замовчуванням для аргументу scores.",
+          "source": "style",
+          "priority": 3
+        },
+        {
+          "line": 11,
+          "severity": "minor",
+          "rule": "PEP8-N802",
+          "message": "Назва функції має відповідати стилю snake_case, а не PascalCase.",
+          "suggestion": "Перейменуйте функцію Median на median.",
+          "source": "style",
+          "priority": 3
+        },
+        {
+          "line": 12,
+          "severity": "major",
+          "rule": "BUG-SIDE-EFFECT",
+          "message": "Метод sort змінює вхідний список xs на місці, що може бути неочікуваним для користувача.",
+          "suggestion": "Використовуйте sorted(xs) замість xs.sort().",
+          "source": "bug",
+          "priority": 2
+        },
+        {
+          "line": 13,
+          "severity": "minor",
+          "rule": "PEP8-E226",
+          "message": "Б бракує пробілів навколо оператора цілочисельного ділення.",
+          "suggestion": "Додайте пробіли навколо '//', наприклад: len(xs) // 2.",
+          "source": "style",
+          "priority": 3
+        }
+      ],
+      "comments": []
+    },
+    "stop_reason": "approved",
+    "report": "# Звіт рев'ю коду Python\n\nРядків коду: 13; зауважень: 6 (critical 0, major 3, minor 3).\n\n## Підсумок\nКод містить кілька логічних помилок та порушень стилю написання, зокрема проблеми з індексацією в циклі, мутабельні значення за замовчуванням та невідповідність назв функцій стандартам PEP8. Рекомендується виправити всі зауваження перед злиттям коду для забезпечення коректної та стабільної роботи.\n\n## Зауваження за пріоритетом\n\n| Пріоритет | Рядок | Серйозність | Джерело | Правило | Опис | Виправлення |\n|---|---|---|---|---|---|---|\n| 2 | 3 | major | bug | BUG-OFF-BY-ONE | Цикл пропускає перший елемент масиву через початок з індексу 1 замість 0. | Змініть діапазон на range(len(values)). |\n| 2 | 7 | major | bug | BUG-MUTABLE-DEFAULT | Використання мутабельного об'єкта як значення за замовчуванням призводить до накопичення старих даних між викликами. | Використовуйте None як значення за замовчуванням і створюйте новий список всередині функції. |\n| 2 | 12 | major | bug | BUG-SIDE-EFFECT | Метод sort змінює вхідний список xs на місці, що може бути неочікуваним для користувача. | Використовуйте sorted(xs) замість xs.sort(). |\n| 3 | 7 | minor | style | PEP8-E302 | Використання витхливого значення за замовчуванням у вигляді змінного списку є поганою практикою. | Використовуйте None як значення за замовчуванням для аргументу scores. |\n| 3 | 11 | minor | style | PEP8-N802 | Назва функції має відповідати стилю snake_case, а не PascalCase. | Перейменуйте функцію Median на median. |\n| 3 | 13 | minor | style | PEP8-E226 | Б бракує пробілів навколо оператора цілочисельного ділення. | Додайте пробіли навколо '//', наприклад: len(xs) // 2. |\n\n## Рішення\nAPPROVE після 1 раундів рецензування (причина зупинки: approved)."
+  },
+  "trace": [
+    {
+      "t": 0.0,
+      "author": "code_review_team",
+      "node": "intake@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 0.0,
+      "author": "code_review_team",
+      "node": "dispatch@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 1.05,
+      "author": "security_reviewer",
+      "node": "security_reviewer@1",
+      "route": null,
+      "text": "{\n  \"findings\": []\n}"
+    },
+    {
+      "t": 1.46,
+      "author": "style_reviewer",
+      "node": "style_reviewer@1",
+      "route": null,
+      "text": "{\n  \"findings\": [\n    {\n      \"line\": 7,\n      \"severity\": \"minor\",\n      \"rule\": \"PEP8-E302\",\n      \"message\": \"Використання витхливого значення за замовчуванням у вигляді змінного списку є поганою практикою.\",\n      \"suggestion\": \"Використовуйте None як значення за замовчуванням для аргументу scor"
+    },
+    {
+      "t": 6.06,
+      "author": "bug_hunter",
+      "node": "bug_hunter@1",
+      "route": null,
+      "text": "{\n  \"findings\": [\n    {\n      \"line\": 3,\n      \"severity\": \"major\",\n      \"rule\": \"BUG-OFF-BY-ONE\",\n      \"message\": \"Цикл пропускає перший елемент масиву через початок з індексу 1 замість 0.\",\n      \"suggestion\": \"Змініть діапазон на range(len(values)).\"\n    },\n    {\n      \"line\": 7,\n      \"severit"
+    },
+    {
+      "t": 6.07,
+      "author": "code_review_team",
+      "node": "reviews@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 6.07,
+      "author": "code_review_team",
+      "node": "line_check@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 11.41,
+      "author": "lead_reviewer",
+      "node": "lead_reviewer@1",
+      "route": null,
+      "text": "{\n  \"decision\": \"APPROVE\",\n  \"summary\": \"Код містить кілька логічних помилок та порушень стилю написання, зокрема проблеми з індексацією в циклі, мутабельні значення за замовчуванням та невідповідність назв функцій стандартам PEP8. Рекомендується виправити всі зауваження перед злиттям коду для забез"
+    },
+    {
+      "t": 11.41,
+      "author": "code_review_team",
+      "node": "gate@1",
+      "route": "publish",
+      "text": ""
+    },
+    {
+      "t": 11.41,
+      "author": "code_review_team",
+      "node": "publish@1",
+      "route": null,
+      "text": "# Звіт рев'ю коду Python\n\nРядків коду: 13; зауважень: 6 (critical 0, major 3, minor 3).\n\n## Підсумок\nКод містить кілька логічних помилок та порушень стилю написання, зокрема проблеми з індексацією в циклі, мутабельні значення за замовчуванням та невідповідність назв функцій стандартам PEP8. Рекоменд"
+    }
+  ],
+  "llm_calls": {
+    "security_reviewer": 1,
+    "style_reviewer": 1,
+    "bug_hunter": 1,
+    "lead_reviewer": 1
+  },
+  "tokens": {
+    "security_reviewer": 396,
+    "style_reviewer": 645,
+    "bug_hunter": 662,
+    "lead_reviewer": 1942
+  },
+  "seconds": 11.41
+}

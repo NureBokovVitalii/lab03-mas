@@ -1,0 +1,11 @@
+id,system,findings,critical,invalid_lines,dropped,rounds,stop_reason,llm_calls,tokens,seconds,quality_0_2
+R1,team,6,2,0,0,1,approved,4,3855,4.1,1
+R1,solo,4,1,0,0,1,single call,1,1003,4.0,2
+R2,team,7,1,0,0,1,approved,4,4749,6.49,2
+R2,solo,5,1,0,0,1,single call,1,1106,5.93,2
+R3,team,6,0,0,0,1,approved,4,3645,11.41,1
+R3,solo,4,0,0,0,1,single call,1,930,6.42,1
+R4,team,6,3,0,0,1,approved,4,3446,9.62,2
+R4,solo,3,2,0,0,1,single call,1,814,4.46,2
+R5,team,0,0,0,0,1,approved,4,1669,3.48,2
+R5,solo,0,0,0,0,1,single call,1,504,1.97,2

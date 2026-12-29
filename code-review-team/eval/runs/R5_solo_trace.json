@@ -1,0 +1,31 @@
+{
+  "state": {
+    "code": "\"\"\"Невеликий модуль без навмисних дефектів (перевірка хибних спрацювань).\"\"\"\n\nfrom collections.abc import Iterable\n\n\ndef mean(values: Iterable[float]) -> float:\n    \"\"\"Повертає середнє арифметичне; для порожньої послідовності – ValueError.\"\"\"\n    items = list(values)\n    if not items:\n        raise ValueError(\"mean() of empty sequence\")\n    return sum(items) / len(items)\n",
+    "code_numbered": "1: \"\"\"Невеликий модуль без навмисних дефектів (перевірка хибних спрацювань).\"\"\"\n2: \n3: from collections.abc import Iterable\n4: \n5: \n6: def mean(values: Iterable[float]) -> float:\n7:     \"\"\"Повертає середнє арифметичне; для порожньої послідовності – ValueError.\"\"\"\n8:     items = list(values)\n9:     if not items:\n10:         raise ValueError(\"mean() of empty sequence\")\n11:     return sum(items) / len(items)",
+    "line_count": 11,
+    "rounds": 1,
+    "stop_reason": "single call",
+    "lead_review": {
+      "decision": "APPROVE",
+      "summary": "Код написаний якісно, відповідає стандартам PEP 8 та не містить логічних чи безпекових вразливостей. Функція обчислення середнього арифметичного коректно обробляє крайні випадки, зокрема порожні послідовності. Жодних суттєвих зауважень немає.",
+      "findings": [],
+      "comments": []
+    }
+  },
+  "trace": [
+    {
+      "t": 1.97,
+      "author": "solo",
+      "node": "solo@1",
+      "route": null,
+      "text": "{\n  \"decision\": \"APPROVE\",\n  \"summary\": \"Код написаний якісно, відповідає стандартам PEP 8 та не містить логічних чи безпекових вразливостей. Функція обчислення середнього арифметичного коректно обробляє крайні випадки, зокрема порожні послідовності. Жодних суттєвих зауважень немає.\",\n  \"findings\": "
+    }
+  ],
+  "llm_calls": {
+    "solo": 1
+  },
+  "tokens": {
+    "solo": 504
+  },
+  "seconds": 1.97
+}

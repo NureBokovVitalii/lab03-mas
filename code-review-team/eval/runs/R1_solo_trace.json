@@ -1,0 +1,68 @@
+{
+  "state": {
+    "code": "import sqlite3\n\nDB_PATH = \"users.db\"\n\ndef find_user(name):\n    conn = sqlite3.connect(DB_PATH)\n    cur = conn.cursor()\n    cur.execute(\"SELECT id, name, email FROM users WHERE name = '%s'\" % name)\n    rows = cur.fetchall()\n    return rows[0]\n\ndef count_users():\n    conn = sqlite3.connect(DB_PATH)\n    return conn.execute(\"SELECT COUNT(*) FROM users\").fetchone()[0]\n",
+    "code_numbered": "1: import sqlite3\n2: \n3: DB_PATH = \"users.db\"\n4: \n5: def find_user(name):\n6:     conn = sqlite3.connect(DB_PATH)\n7:     cur = conn.cursor()\n8:     cur.execute(\"SELECT id, name, email FROM users WHERE name = '%s'\" % name)\n9:     rows = cur.fetchall()\n10:     return rows[0]\n11: \n12: def count_users():\n13:     conn = sqlite3.connect(DB_PATH)\n14:     return conn.execute(\"SELECT COUNT(*) FROM users\").fetchone()[0]",
+    "line_count": 14,
+    "rounds": 1,
+    "stop_reason": "single call",
+    "lead_review": {
+      "decision": "APPROVE",
+      "summary": "Код виконує базові операції з базою даних SQLite, але містить вразливість до SQL-ін'єкцій та ризик винятку при відсутності користувачів. Також є проблеми з закриттям з'єднань із базою даних, що може призвести до витоку ресурсів. Загалом логіка працює, проте вимагає виправлень безпеки та надійності.",
+      "findings": [
+        {
+          "line": 8,
+          "severity": "critical",
+          "rule": "CWE-89",
+          "message": "Використання форматування рядків у SQL-запиті створює вразливість до SQL-ін'єкцій.",
+          "suggestion": "Використовуйте параметризовані запити: cur.execute(\"SELECT id, name, email FROM users WHERE name = ?\", (name,))",
+          "source": "security",
+          "priority": 1
+        },
+        {
+          "line": 10,
+          "severity": "major",
+          "rule": "BUG-INDEX-ERROR",
+          "message": "Звернення до першого елемента порожнього списку викличе IndexError, якщо користувача не знайдено.",
+          "suggestion": "Перевіряйте наявність результатів перед поверненням або використовуйте fetchone().",
+          "source": "bug",
+          "priority": 1
+        },
+        {
+          "line": 6,
+          "severity": "minor",
+          "rule": "PEP8-RESOURCE-LEAK",
+          "message": "З'єднання з базою даних не закривається після завершення роботи.",
+          "suggestion": "Використовуйте менеджер контексту with sqlite3.connect(DB_PATH) as conn: для автоматичного закриття.",
+          "source": "style",
+          "priority": 2
+        },
+        {
+          "line": 13,
+          "severity": "minor",
+          "rule": "PEP8-RESOURCE-LEAK",
+          "message": "З'єднання у функції count_users також залишається відкритим.",
+          "suggestion": "Використовуйте конструкцію with для безпечного керування з'єднанням.",
+          "source": "style",
+          "priority": 2
+        }
+      ],
+      "comments": []
+    }
+  },
+  "trace": [
+    {
+      "t": 4.0,
+      "author": "solo",
+      "node": "solo@1",
+      "route": null,
+      "text": "{\n  \"decision\": \"APPROVE\",\n  \"summary\": \"Код виконує базові операції з базою даних SQLite, але містить вразливість до SQL-ін'єкцій та ризик винятку при відсутності користувачів. Також є проблеми з закриттям з'єднань із базою даних, що може призвести до витоку ресурсів. Загалом логіка працює, проте в"
+    }
+  ],
+  "llm_calls": {
+    "solo": 1
+  },
+  "tokens": {
+    "solo": 1003
+  },
+  "seconds": 4.0
+}

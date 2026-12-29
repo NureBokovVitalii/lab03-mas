@@ -1,0 +1,10 @@
+{'id': 'R1', 'system': 'team', 'findings': 6, 'critical': 2, 'invalid_lines': 0, 'dropped': 0, 'rounds': 1, 'stop_reason': 'approved', 'llm_calls': 4, 'tokens': 3855, 'seconds': 4.1}
+{'id': 'R1', 'system': 'solo', 'findings': 4, 'critical': 1, 'invalid_lines': 0, 'dropped': 0, 'rounds': 1, 'stop_reason': 'single call', 'llm_calls': 1, 'tokens': 1003, 'seconds': 4.0}
+{'id': 'R2', 'system': 'team', 'findings': 7, 'critical': 1, 'invalid_lines': 0, 'dropped': 0, 'rounds': 1, 'stop_reason': 'approved', 'llm_calls': 4, 'tokens': 4749, 'seconds': 6.49}
+{'id': 'R2', 'system': 'solo', 'findings': 5, 'critical': 1, 'invalid_lines': 0, 'dropped': 0, 'rounds': 1, 'stop_reason': 'single call', 'llm_calls': 1, 'tokens': 1106, 'seconds': 5.93}
+{'id': 'R3', 'system': 'team', 'findings': 6, 'critical': 0, 'invalid_lines': 0, 'dropped': 0, 'rounds': 1, 'stop_reason': 'approved', 'llm_calls': 4, 'tokens': 3645, 'seconds': 11.41}
+{'id': 'R3', 'system': 'solo', 'findings': 4, 'critical': 0, 'invalid_lines': 0, 'dropped': 0, 'rounds': 1, 'stop_reason': 'single call', 'llm_calls': 1, 'tokens': 930, 'seconds': 6.42}
+{'id': 'R4', 'system': 'team', 'findings': 6, 'critical': 3, 'invalid_lines': 0, 'dropped': 0, 'rounds': 1, 'stop_reason': 'approved', 'llm_calls': 4, 'tokens': 3446, 'seconds': 9.62}
+{'id': 'R4', 'system': 'solo', 'findings': 3, 'critical': 2, 'invalid_lines': 0, 'dropped': 0, 'rounds': 1, 'stop_reason': 'single call', 'llm_calls': 1, 'tokens': 814, 'seconds': 4.46}
+{'id': 'R5', 'system': 'team', 'findings': 0, 'critical': 0, 'invalid_lines': 0, 'dropped': 0, 'rounds': 1, 'stop_reason': 'approved', 'llm_calls': 4, 'tokens': 1669, 'seconds': 3.48}
+{'id': 'R5', 'system': 'solo', 'findings': 0, 'critical': 0, 'invalid_lines': 0, 'dropped': 0, 'rounds': 1, 'stop_reason': 'single call', 'llm_calls': 1, 'tokens': 504, 'seconds': 1.97}

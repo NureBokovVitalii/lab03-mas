@@ -1,0 +1,42 @@
+{
+  "A": {
+    "id": "R1",
+    "system": "team"
+  },
+  "B": {
+    "id": "R4",
+    "system": "team"
+  },
+  "C": {
+    "id": "R2",
+    "system": "team"
+  },
+  "D": {
+    "id": "R2",
+    "system": "solo"
+  },
+  "E": {
+    "id": "R5",
+    "system": "team"
+  },
+  "F": {
+    "id": "R3",
+    "system": "team"
+  },
+  "G": {
+    "id": "R4",
+    "system": "solo"
+  },
+  "H": {
+    "id": "R5",
+    "system": "solo"
+  },
+  "I": {
+    "id": "R3",
+    "system": "solo"
+  },
+  "J": {
+    "id": "R1",
+    "system": "solo"
+  }
+}
